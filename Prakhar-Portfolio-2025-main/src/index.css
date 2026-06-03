@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--text-primary: #e5e7eb;
+		--text-accent: #f59e0b;
+		--text-inverted: #111827;
+
+		--color-bg: #0b1020;
+		--color-bg-trans: rgba(11, 16, 32, 0.82);
+		--color-bg-muted: #141b2d;
+		--color-muted: #596780;
+		--color-muted-text: rgba(229, 231, 235, 0.78);
+		--color-border: #26324d;
+		--color-accent: #f97316;
+		--color-glow: #f8b456;
+		--color-accent-main: #f59e0b;
+		--color-accent-mute: #fdba74;
+		--color-panel: rgba(20, 27, 45, 0.92);
+	}
+
+	:root[data-theme='light'] {
+		--text-primary: #111827;
+		--text-accent: #c2410c;
+		--text-inverted: #f8fafc;
+
+		--color-bg: #f8fafc;
+		--color-bg-trans: rgba(248, 250, 252, 0.82);
+		--color-bg-muted: #e5e7eb;
+		--color-muted: #94a3b8;
+		--color-muted-text: rgba(15, 23, 42, 0.72);
+		--color-border: #cbd5e1;
+		--color-accent: #ea580c;
+		--color-glow: #fdba74;
+		--color-accent-main: #c2410c;
+		--color-accent-mute: #fb923c;
+		--color-panel: rgba(255, 255, 255, 0.9);
+	}
+
+	@font-face {
+		font-family: 'BiteChalk';
+		src: url('/BiteChalk.ttf');
+	}
+	@font-face {
+		font-family: 'BiteChalkNormal';
+		src: url('/BiteChalkNormal.ttf');
+	}
+	@font-face {
+		font-family: 'HandcraftChalkRegular';
+		src: url('/HandcraftChalkRegular.ttf');
+	}
+	@font-face {
+		font-family: 'LordishRegular';
+		src: url('/LordishRegular.ttf');
+	}
+	@font-face {
+		font-family: 'acdc';
+		src: url('/squealer.ttf') format("opentype");
+		font-weight: normal;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'namefont';
+		src: url('/namefont.ttf');
+	}
+	h1 {
+		text-shadow: 2px -2px 0 #000, -2px -2px 0 #000, 3px -2px 0 #000,
+			-2px 2px 0 #000;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	body {
+		min-height: 100vh;
+		width: 100%;
+		background: var(--color-bg);
+		color: var(--text-primary);
+		transition:
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	::selection {
+		background: rgba(245, 158, 11, 0.28);
+		color: var(--text-primary);
+	}
+}
+
+@layer components {
+	.theme-surface {
+		background: var(--color-panel);
+		border-color: var(--color-border);
+		backdrop-filter: blur(18px);
+	}
+}
